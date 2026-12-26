@@ -19,9 +19,9 @@ app.use(cors());
 
 // MongoDB Connection
 mongoose
-  .connect(process.env.DB_CONNECTION_STRING, {
-    useNewUrlParser: true,
-    useUnifiedTopology: true,
+  .connect("mongodb://127.0.0.1:27017/BookingsDB?directConnection=true&serverSelectionTimeoutMS=2000", {
+    // useNewUrlParser: true,
+    // useUnifiedTopology: true,
   })
   .then(() => console.log('MongoDB Connected')) 
   .catch((err) => console.log(err));
